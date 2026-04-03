@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --font-cinzel:   'Cinzel', serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-mono:     'Share Tech Mono', monospace;
+
+  --purple:  #9b5de5;
+  --purple2: #c77dff;
+  --blue:    #4cc9f0;
+  --blue2:   #7b2fff;
+  --cyan:    #00f5ff;
+  --gold:    #f0a500;
+  --red:     #ff073a;
+  --bg:      #03020a;
+  --bg2:     #06040f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: auto; /* Lenis handles this */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: #f0eeff;
+  font-family: var(--font-rajdhani), sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--purple), var(--blue));
+  border-radius: 2px;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(155, 93, 229, 0.3);
+  color: #fff;
+}
+
+/* ── Hide default cursor ── */
+@media (hover: hover) {
+  * { cursor: none !important; }
+}
+@media (hover: none) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+/* ── Cinematic grain overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  animation: grain 0.4s steps(1) infinite;
+}
+
+@keyframes grain {
+  0%   { background-position: 0 0 }
+  10%  { background-position: -5% -10% }
+  20%  { background-position: -15% 5% }
+  30%  { background-position: 7% -25% }
+  40%  { background-position: -5% 25% }
+  50%  { background-position: -15% 10% }
+  60%  { background-position: 15% 0% }
+  70%  { background-position: 0 15% }
+  80%  { background-position: 3% 35% }
+  90%  { background-position: -10% 10% }
+  100% { background-position: 0 0 }
+}
+
+/* ── Vignette ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9989;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(3,2,10,0.65) 100%);
+}
+
+/* ── Utility: glow text ── */
+.glow-purple { text-shadow: 0 0 20px rgba(155,93,229,0.8), 0 0 60px rgba(155,93,229,0.4); }
+.glow-blue   { text-shadow: 0 0 20px rgba(76,201,240,0.8), 0 0 60px rgba(76,201,240,0.4); }
+.glow-cyan   { text-shadow: 0 0 20px rgba(0,245,255,0.8),  0 0 60px rgba(0,245,255,0.4);  }
+
+/* ── Section base ── */
+.section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Neon border ── */
+.neon-border {
+  border: 1px solid rgba(155, 93, 229, 0.25);
+  box-shadow: 0 0 20px rgba(155, 93, 229, 0.08), inset 0 0 20px rgba(155, 93, 229, 0.03);
+}
+
+/* ── Scan line effect ── */
+.scan-effect::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(76,201,240,0.6), transparent);
+  animation: scan 3s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Progress bar animation ── */
+.bar-fill {
+  position: relative;
+  overflow: hidden;
+}
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer {
+  100% { left: 200%; }
+}
+
+/* ── Clip path transitions ── */
+.clip-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clip-reveal.revealed {
+  clip-path: inset(0 0% 0 0);
+}
+
+/* ── Three.js canvas wrapper ── */
+.three-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ── Gradient text ── */
+.gradient-purple {
+  background: linear-gradient(135deg, #c77dff 0%, #4cc9f0 50%, #9b5de5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-gold {
+  background: linear-gradient(135deg, #fff 0%, #f0d070 40%, #f0a500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Cinzel font class ── */
+.font-cinzel  { font-family: var(--font-cinzel), serif; }
+.font-rajdhani{ font-family: var(--font-rajdhani), sans-serif; }
+.font-mono    { font-family: var(--font-mono), monospace; }
